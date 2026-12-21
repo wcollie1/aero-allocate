@@ -89,3 +89,13 @@ A signed-in operator submits a capacity of −50. Authentication establishes ide
 **SQL vocabulary.** A row represents an aircraft. The tail number is a column. A CREATE TABLE statement defines one table in the database design. A canonical value such as AVAILABLE is the agreed representation of a status.
 
 See [why we chose PostgreSQL](decisions/002-postgresql.md).
+
+## 12 · What survives a container replacement?
+
+Suppose we add aircraft N482AA after setup. Restarting the same container keeps its writable files. Removing the container deletes that writable layer. Where PostgreSQL wrote its files determines whether the record survives.
+
+**Named volume.** Our plan is to have Docker manage a storage area called `postgres_data` and mount it at PostgreSQL's data directory. A mount makes that storage accessible at a folder inside the container. PostgreSQL writes its live database files there. When we replace the container, we can attach the same volume to a compatible PostgreSQL instance.
+
+The volume stays on the Docker host. Cloning the repository on another computer brings over the setup instructions and any committed seed data. It does not copy local database changes. Losing the volume or deleting a row can still lose data, so recovery requires a separate backup.
+
+**Future experiment.** Insert an aircraft absent from the seed data, recreate the database container with the same image and named volume, then query the aircraft again. Expect the record to remain. This tests persistence separately from a version upgrade or backup restoration.
