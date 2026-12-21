@@ -61,3 +61,21 @@ A component leaves aircraft A, spends a month off-wing and then joins aircraft B
 **Concept — relationship history.** Each installation row records one period linking a unit and an aircraft. Test that a second installation is rejected while the first is open, then succeeds after removal. Both periods must remain queryable.
 
 See the [worked examples](data-model.md).
+
+## 10 · Validate input and enforce the rule at the database
+
+Two operators check the same new tail number. Both see it is free. They submit a moment apart. A pre-check can help users, but only one insert should succeed.
+
+**Concept — data integrity.** The form gives immediate feedback, the API normalizes and validates incoming values, and constraints protect every database write, including imports.
+
+| Input or event | Application behavior | PostgreSQL safeguard |
+| --- | --- | --- |
+| Negative seat count | Explain that seats cannot be negative | `NOT NULL CHECK (seat_capacity >= 0)` |
+| Mixed-case status with surrounding spaces | Trim and uppercase, then validate against known codes | Require a non-null status from a fixed list using `CHECK` |
+| Two submissions of the same tail number | Normalize case and spaces, then handle a duplicate as a conflict | Require canonical nonempty values and enforce `UNIQUE NOT NULL` |
+
+“Ready to fly” requires an explicit mapping if accepted. Changing case alone cannot translate it to AVAILABLE. A dropdown can display friendly wording while submitting a stable code.
+
+**Checks to implement.** Try a direct insert with negative seats. Then submit the same canonical tail number from two sessions. Expect one saved aircraft and one clear conflict. Decide separately whether a zero-seat configuration belongs in scope.
+
+**Why PostgreSQL fits.** Foreign keys connect flights, aircraft and installations. Transactions let reservation and audit writes succeed or fail together. These specific requirements guide the database choice more than the visual shape of the data.
