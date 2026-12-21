@@ -37,3 +37,13 @@ Two operators see one available unit before either approves. Disabling a button 
 “Significantly more wear” needs a measurement scale, a threshold and a boundary rule. With a hypothetical five-point threshold, 80 versus 84, 85 and 86 test below, exactly at and above the boundary.
 
 **Concept — acceptance criteria.** Agree on expected outcomes for those three examples before implementing the rule. Five points is an illustration for this simulation.
+
+## 07 · How Git records a folder
+
+When publishing the first design notes, we needed to verify that the local files and the GitHub copy matched. Both root trees had the same ID, beginning with `8568799`.
+
+**Concept — Git objects.** A blob stores file contents. A tree lists names, modes and object IDs for one directory. A commit points to the root tree and records the author, message and parent history.
+
+Run `git ls-tree f08bea0` to see the README blob and the docs tree in that snapshot. Run `git ls-tree -r f08bea0` to list the files inside the folders too. Editing this journal changes its blob, the docs tree and the root tree. The unchanged README keeps its blob ID.
+
+Markdown files are plain text. Git stores the text and GitHub renders the headings, links and tables for readers.
