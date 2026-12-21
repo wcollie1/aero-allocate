@@ -79,3 +79,13 @@ Two operators check the same new tail number. Both see it is free. They submit a
 **Checks to implement.** Try a direct insert with negative seats. Then submit the same canonical tail number from two sessions. Expect one saved aircraft and one clear conflict. Decide separately whether a zero-seat configuration belongs in scope.
 
 **Why PostgreSQL fits.** Foreign keys connect flights, aircraft and installations. Transactions let reservation and audit writes succeed or fail together. These specific requirements guide the database choice more than the visual shape of the data.
+
+## 11 · Name the check by the question it answers
+
+A signed-in operator submits a capacity of −50. Authentication establishes identity. Authorization determines whether this operator may edit the aircraft. Validation asks whether −50 is a permitted seat count. Even a fully authorized operator can submit invalid data.
+
+**Layered validation.** The form gives feedback. The API normalizes and validates the request. PostgreSQL checks constraints during the write. Error handling translates a rejected write into a useful response. Multi-factor authentication concerns identity.
+
+**SQL vocabulary.** A row represents an aircraft. The tail number is a column. A CREATE TABLE statement defines one table in the database design. A canonical value such as AVAILABLE is the agreed representation of a status.
+
+See [why we chose PostgreSQL](decisions/002-postgresql.md).
