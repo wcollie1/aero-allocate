@@ -47,3 +47,17 @@ When publishing the first design notes, we needed to verify that the local files
 Run `git ls-tree f08bea0` to see the README blob and the docs tree in that snapshot. Run `git ls-tree -r f08bea0` to list the files inside the folders too. Editing this journal changes its blob, the docs tree and the root tree. The unchanged README keeps its blob ID.
 
 Markdown files are plain text. Git stores the text and GitHub renders the headings, links and tables for readers.
+
+## 08 · Decide what one row represents
+
+An aircraft has 180 seats. Today's AX42 expects 100 passengers and tomorrow's expects 150. Updating a passenger count on the aircraft would erase the distinction between those departures.
+
+**Concept — normalization.** Store each fact with the thing it describes. Capacity belongs to the current aircraft configuration. Expected passengers belong to one flight. Check that changing tomorrow's count leaves today's flight and earlier decisions unchanged.
+
+## 09 · A relationship can have its own history
+
+A component leaves aircraft A, spends a month off-wing and then joins aircraft B. A single installation date on the unit cannot answer both “When was it first fitted?” and “When did it join B?”
+
+**Concept — relationship history.** Each installation row records one period linking a unit and an aircraft. Test that a second installation is rejected while the first is open, then succeeds after removal. Both periods must remain queryable.
+
+See the [worked examples](data-model.md).
